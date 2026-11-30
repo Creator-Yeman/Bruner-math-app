@@ -255,7 +255,7 @@
             <div class="flex items-center gap-2">
               <span class="text-xs font-bold text-slate-700 flex items-center gap-1">
                 <span class="w-2.5 h-2.5 rounded-full bg-mathA2"></span>
-                <span>가로 a:</span>
+                <span>a:</span>
               </span>
               <input type="range" id="sliderA_stage1" min="2" max="6" value="4" step="1" 
                      class="w-20 sm:w-28 h-1.5 bg-slate-200 rounded-lg cursor-pointer">
@@ -266,7 +266,7 @@
             <div class="flex items-center gap-2">
               <span class="text-xs font-bold text-slate-700 flex items-center gap-1">
                 <span class="w-2.5 h-2.5 rounded-full bg-mathB2"></span>
-                <span>세로 b:</span>
+                <span>b:</span>
               </span>
               <input type="range" id="sliderB_stage1" min="1" max="5" value="2" step="1" 
                      class="w-20 sm:w-28 h-1.5 bg-slate-200 rounded-lg cursor-pointer">
@@ -343,7 +343,7 @@
               <span class="text-amber-600">b (<span id="dimTopB">2</span>)</span>
               <span>=</span>
               <span class="font-black text-slate-900 bg-slate-100 px-2 py-0.5 rounded border border-slate-200 text-xs">
-                전체 가로: <span id="dimTopTotal">6</span>
+                한 변 (a + b): <span id="dimTopTotal">6</span>
               </span>
             </div>
 
@@ -627,7 +627,7 @@
 
 
     <!-- ======================================================================= -->
-    <!-- STAGE 3: 공식 & 심화 챌린지 (대수 증명 + 계수 확장 + 스피드 게임 + 퀴즈)   -->
+    <!-- STAGE 3: 공식 & 스피드 챌린지 (대수 증명 + 실시간 계산기 + 스피드 게임)     -->
     <!-- ======================================================================= -->
     <section id="stage3View" class="stage-section hidden space-y-4">
       
@@ -742,36 +742,6 @@
         </div>
       </div>
 
-      <!-- NEW FEATURE 1: Advanced Coefficient Expansion Sandbox (2a+b)^2 -->
-      <div class="bg-white border-2 border-indigo-200 rounded-xl p-4 shadow-2xs">
-        <div class="flex flex-wrap items-center justify-between pb-2 mb-3 border-b border-slate-100 gap-2">
-          <div class="flex items-center gap-2">
-            <span class="p-1 bg-indigo-600 text-white rounded-md text-xs font-black">심화</span>
-            <h3 class="font-bold text-slate-800 text-xs sm:text-sm">계수 확장 챌린지: (2a + b)² 은 몇 개로 쪼개질까?</h3>
-          </div>
-          <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-lg text-xs font-bold">
-            <button onclick="setExpansionMode('1a1b')" id="btnExp1" class="px-2.5 py-1 bg-white rounded shadow-2xs text-indigo-700 font-black">(a + b)²</button>
-            <button onclick="setExpansionMode('2a1b')" id="btnExp2" class="px-2.5 py-1 text-slate-600 hover:text-slate-900 font-bold">(2a + b)²</button>
-            <button onclick="setExpansionMode('1a2b')" id="btnExp3" class="px-2.5 py-1 text-slate-600 hover:text-slate-900 font-bold">(a + 2b)²</button>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
-          <div class="md:col-span-5 flex justify-center p-2 bg-slate-50 rounded-xl border border-slate-200">
-            <div id="coeffCanvas" class="relative transition-all duration-300">
-              <!-- Dynamically populated via renderCoeffExpansion() -->
-            </div>
-          </div>
-          <div class="md:col-span-7 space-y-2 text-xs">
-            <div id="coeffFormulaCard" class="p-3 bg-indigo-50/70 border border-indigo-200 rounded-xl font-mono space-y-1">
-              <!-- Dynamically populated -->
-            </div>
-            <p class="text-slate-600 text-[11px] leading-relaxed">
-              💡 <strong>중학생 최고 난이도 오개념:</strong> $(2a+b)^2$을 전개하면 $2a^2$이 아니라 $2a \times 2a = \mathbf{4a^2}$이 되고, 직사각형도 $2 \times 2a \times b = \mathbf{4ab}$가 됩니다! 위 도해에서 실제로 4조각씩 들어가는 것을 눈으로 직접 확인해 보세요!
-            </p>
-          </div>
-        </div>
-      </div>
 
       <!-- NEW FEATURE 2: 30-Second Speed Mental Math Challenge Game -->
       <div class="bg-gradient-to-r from-amber-500/10 via-orange-500/10 to-amber-500/10 border border-amber-200 rounded-xl p-4 shadow-2xs">
@@ -977,7 +947,7 @@
           <ul class="list-disc list-inside space-y-0.5 font-medium text-slate-800 text-xs">
             <li><span class="text-indigo-600 font-bold">블록 퍼즐 탐구:</span> 조작을 통한 (a+b)² 공간 완성</li>
             <li><span class="text-teal-600 font-bold">넓이 도해 분석:</span> 4개 영역(a², ba, ab, b²) 구조 파악</li>
-            <li><span class="text-purple-600 font-bold">공식 & 심화 도전:</span> 대수 공식 및 실생활 암산 완벽 정복</li>
+            <li><span class="text-purple-600 font-bold">공식 & 스피드 도전:</span> 대수 공식 및 실생활 암산 완벽 정복</li>
           </ul>
           <p class="pt-0.5 text-slate-600 text-[11px]">
             모든 단계를 성공적으로 완수하여 완벽한 수학적 직관을 획득하였음을 인증합니다.
@@ -1124,7 +1094,6 @@
       else if (stageNum === 2) renderStage2();
       else if (stageNum === 3) {
         renderStage3();
-        renderCoeffExpansion();
         resetSpeedChallenge(); // reset to ready state without starting
       }
       else if (stageNum === 4) {
@@ -1931,142 +1900,18 @@
       document.getElementById('matchBannerResult2').textContent = rhsFinal;
     }
 
-    /* Advanced Coefficient Sandbox (2a+b)^2 / (a+2b)^2 */
-    function setExpansionMode(mode) {
-      AppState.expansionMode = mode;
-      playSound('click');
-
-      ['1a1b', '2a1b', '1a2b'].forEach(m => {
-        const btn = document.getElementById(`btnExp${m === '1a1b' ? '1' : m === '2a1b' ? '2' : '3'}`);
-        if (m === mode) {
-          btn.className = 'px-2.5 py-1 bg-white rounded shadow-2xs text-indigo-700 font-black';
-        } else {
-          btn.className = 'px-2.5 py-1 text-slate-600 hover:text-slate-900 font-bold';
-        }
-      });
-
-      renderCoeffExpansion();
-    }
-
-    function renderCoeffExpansion() {
-      const canvas = document.getElementById('coeffCanvas');
-      const card = document.getElementById('coeffFormulaCard');
-      if (!canvas || !card) return;
-
-      const mode = AppState.expansionMode;
-
-      if (mode === '2a1b') {
-        // (2a + b)^2
-        canvas.style.width = '190px';
-        canvas.style.height = '190px';
-        canvas.innerHTML = `
-          <!-- 4 of a^2 squares (2x2 grid) -->
-          <div class="absolute top-0 left-0 w-[120px] h-[120px] grid grid-cols-2 gap-0.5 bg-indigo-700 p-0.5 rounded-tl-lg">
-            <div class="bg-indigo-500 rounded text-[9px] text-white flex items-center justify-center font-bold">a²</div>
-            <div class="bg-indigo-500 rounded text-[9px] text-white flex items-center justify-center font-bold">a²</div>
-            <div class="bg-indigo-500 rounded text-[9px] text-white flex items-center justify-center font-bold">a²</div>
-            <div class="bg-indigo-500 rounded text-[9px] text-white flex items-center justify-center font-bold">a²</div>
-          </div>
-          <!-- 2 of top-right ab rectangles (stacked) -->
-          <div class="absolute top-0 left-[122px] w-[60px] h-[120px] flex flex-col gap-0.5">
-            <div class="bg-teal-500 rounded text-[9px] text-white flex items-center justify-center font-bold h-full">ab</div>
-            <div class="bg-teal-500 rounded text-[9px] text-white flex items-center justify-center font-bold h-full">ab</div>
-          </div>
-          <!-- 2 of bottom-left ab rectangles (side-by-side) -->
-          <div class="absolute top-[122px] left-0 w-[120px] h-[60px] flex gap-0.5">
-            <div class="bg-sky-500 rounded text-[9px] text-white flex items-center justify-center font-bold w-full">ab</div>
-            <div class="bg-sky-500 rounded text-[9px] text-white flex items-center justify-center font-bold w-full">ab</div>
-          </div>
-          <!-- 1 of b^2 square -->
-          <div class="absolute top-[122px] left-[122px] w-[60px] h-[60px] bg-amber-500 rounded-br-lg text-[9px] text-white flex items-center justify-center font-bold">
-            b²
-          </div>
-        `;
-
-        card.innerHTML = `
-          <div class="text-[10px] text-slate-500 font-bold">공식 전개: (2a + b)²</div>
-          <div class="text-xs sm:text-sm font-black text-indigo-900">
-            (2a + b)² = (2a)² + 2·(2a)·b + b²
-          </div>
-          <div class="text-xs font-black text-indigo-700 pt-0.5">
-            = <span class="text-mathA2">4a²</span> + <span class="text-teal-600">4ab</span> + <span class="text-mathB2">b²</span>
-          </div>
-          <div class="text-[10px] text-slate-500 pt-1 border-t border-indigo-200">
-            조각 구성: a² 조각 <strong>4개</strong> + ab 직사각형 <strong>4개</strong> + b² 조각 <strong>1개</strong>
-          </div>
-        `;
-      } 
-      else if (mode === '1a2b') {
-        // (a + 2b)^2
-        canvas.style.width = '190px';
-        canvas.style.height = '190px';
-        canvas.innerHTML = `
-          <!-- 1 of a^2 square -->
-          <div class="absolute top-0 left-0 w-[110px] h-[110px] bg-indigo-600 rounded-tl-lg text-xs text-white flex items-center justify-center font-bold">
-            a²
-          </div>
-          <!-- 2 of ab rectangles (side by side top right) -->
-          <div class="absolute top-0 left-[112px] w-[70px] h-[110px] flex gap-0.5">
-            <div class="bg-teal-500 rounded text-[9px] text-white flex items-center justify-center font-bold w-full">ab</div>
-            <div class="bg-teal-500 rounded text-[9px] text-white flex items-center justify-center font-bold w-full">ab</div>
-          </div>
-          <!-- 2 of ab rectangles (stacked bottom left) -->
-          <div class="absolute top-[112px] left-0 w-[110px] h-[70px] flex flex-col gap-0.5">
-            <div class="bg-sky-500 rounded text-[9px] text-white flex items-center justify-center font-bold h-full">ab</div>
-            <div class="bg-sky-500 rounded text-[9px] text-white flex items-center justify-center font-bold h-full">ab</div>
-          </div>
-          <!-- 4 of b^2 squares (2x2 grid bottom right) -->
-          <div class="absolute top-[112px] left-[112px] w-[70px] h-[70px] grid grid-cols-2 gap-0.5 bg-amber-600 p-0.5 rounded-br-lg">
-            <div class="bg-amber-400 rounded text-[8px] text-white flex items-center justify-center font-bold">b²</div>
-            <div class="bg-amber-400 rounded text-[8px] text-white flex items-center justify-center font-bold">b²</div>
-            <div class="bg-amber-400 rounded text-[8px] text-white flex items-center justify-center font-bold">b²</div>
-            <div class="bg-amber-400 rounded text-[8px] text-white flex items-center justify-center font-bold">b²</div>
-          </div>
-        `;
-
-        card.innerHTML = `
-          <div class="text-[10px] text-slate-500 font-bold">공식 전개: (a + 2b)²</div>
-          <div class="text-xs sm:text-sm font-black text-indigo-900">
-            (a + 2b)² = a² + 2·a·(2b) + (2b)²
-          </div>
-          <div class="text-xs font-black text-indigo-700 pt-0.5">
-            = <span class="text-mathA2">a²</span> + <span class="text-teal-600">4ab</span> + <span class="text-mathB2">4b²</span>
-          </div>
-          <div class="text-[10px] text-slate-500 pt-1 border-t border-indigo-200">
-            조각 구성: a² 조각 <strong>1개</strong> + ab 직사각형 <strong>4개</strong> + b² 조각 <strong>4개</strong>
-          </div>
-        `;
-      } 
-      else {
-        // Standard (a+b)^2
-        canvas.style.width = '170px';
-        canvas.style.height = '170px';
-        canvas.innerHTML = `
-          <div class="absolute top-0 left-0 w-[110px] h-[110px] bg-indigo-600 rounded-tl-lg text-xs text-white flex items-center justify-center font-bold">a²</div>
-          <div class="absolute top-0 left-[112px] w-[50px] h-[110px] bg-teal-600 rounded-tr-lg text-xs text-white flex items-center justify-center font-bold">ba</div>
-          <div class="absolute top-[112px] left-0 w-[110px] h-[50px] bg-sky-600 rounded-bl-lg text-xs text-white flex items-center justify-center font-bold">ab</div>
-          <div class="absolute top-[112px] left-[112px] w-[50px] h-[50px] bg-amber-600 rounded-br-lg text-xs text-white flex items-center justify-center font-bold">b²</div>
-        `;
-
-        card.innerHTML = `
-          <div class="text-[10px] text-slate-500 font-bold">기본 공식: (a + b)²</div>
-          <div class="text-xs sm:text-sm font-black text-indigo-900 font-mono">
-            (a + b)² = a² + 2ab + b²
-          </div>
-          <div class="text-[10px] text-slate-500 pt-1 border-t border-indigo-200">
-            조각 구성: a² 조각 <strong>1개</strong> + ab 직사각형 <strong>2개</strong> + b² 조각 <strong>1개</strong>
-          </div>
-        `;
-      }
-    }
-
-    /* Speed Mental Math Challenge Game */
+    /* Speed Mental Math Challenge Game (10 Problems, small units digit b <= 3) */
     const SPEED_PROBLEMS = [
-      { num: 31, a: 30, b: 1, ans: 961,  wrongs: [931, 951, 981] },
+      { num: 21, a: 20, b: 1, ans: 441,  wrongs: [401, 421, 461] },
+      { num: 31, a: 30, b: 1, ans: 961,  wrongs: [901, 931, 981] },
+      { num: 22, a: 20, b: 2, ans: 484,  wrongs: [404, 444, 494] },
+      { num: 41, a: 40, b: 1, ans: 1681, wrongs: [1601, 1641, 1721] },
+      { num: 32, a: 30, b: 2, ans: 1024, wrongs: [904, 964, 1044] },
+      { num: 51, a: 50, b: 1, ans: 2601, wrongs: [2501, 2551, 2651] },
+      { num: 42, a: 40, b: 2, ans: 1764, wrongs: [1604, 1724, 1804] },
+      { num: 23, a: 20, b: 3, ans: 529,  wrongs: [409, 469, 549] },
       { num: 52, a: 50, b: 2, ans: 2704, wrongs: [2504, 2604, 2744] },
-      { num: 21, a: 20, b: 1, ans: 441,  wrongs: [421, 440, 461] },
-      { num: 42, a: 40, b: 2, ans: 1764, wrongs: [1664, 1724, 1804] },
-      { num: 25, a: 20, b: 5, ans: 625,  wrongs: [525, 605, 645] }
+      { num: 61, a: 60, b: 1, ans: 3721, wrongs: [3601, 3661, 3781] }
     ];
 
     // Speed game state
